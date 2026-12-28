@@ -61,6 +61,12 @@
   .links { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 1.1rem; font-size: 0.95rem; }
   a { color: var(--accent); text-underline-offset: 0.18em; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  body::before { content: ""; display: block; height: 6px; background: linear-gradient(90deg, #4f7fc0, #3b4a7a, #c2452d, #d9a441, #3fae3a, #3f7fb8); }
+  .art { display: flex; gap: 1.1rem; align-items: flex-start; border-color: color-mix(in srgb, var(--a) 35%, var(--line)); background: linear-gradient(120deg, color-mix(in srgb, var(--a) 13%, var(--card)), var(--card) 60%); }
+  .art .body { min-width: 0; flex: 1; }
+  .icon { flex: none; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 6px 16px color-mix(in srgb, var(--a) 28%, transparent); }
+  .art .where { color: color-mix(in srgb, var(--a) 55%, var(--soft)); }
+  .mark { background: linear-gradient(90deg, #4f7fc0, #c2452d, #d9a441, #3fae3a); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
   .team { margin: 1.1rem 0 0; font-size: 0.98rem; max-width: 34rem; }
   .tip { display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; }
   .tip .first { margin-top: 0; }
@@ -82,48 +88,69 @@
 
   <h2>Apps</h2>
 
-  <section class="app">
-    <h3>EFlightLog <span class="where">iPhone and iPad</span></h3>
-    <p>For airline pilots. It puts your roster, your flight log and your payslips together on your own device and shows an estimate of your next paycheck, how close you are to each flight and duty limit, and your flight log as a paged logbook.</p>
-    <div class="links">
-      <a href="https://eflightlog.xnftrek.com/support.html">Support</a>
-      <a href="https://eflightlog.xnftrek.com/privacy.html">Privacy policy</a>
+  <section class="app art" style="--a:#4f7fc0">
+    <img class="icon" src="art/eflightlog.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>EFlightLog <span class="where">iPhone and iPad</span></h3>
+      <p>For airline pilots. It puts your roster, your flight log and your payslips together on your own device and shows an estimate of your next paycheck, how close you are to each flight and duty limit, and your flight log as a paged logbook.</p>
+      <div class="links">
+        <a href="https://eflightlog.xnftrek.com/support.html">Support</a>
+        <a href="https://eflightlog.xnftrek.com/privacy.html">Privacy policy</a>
+      </div>
     </div>
   </section>
 
-  <section class="app">
-    <h3>MyE6B <span class="where">Apple Watch</span></h3>
-    <p>A logarithmic E6B flight computer on your wrist, turned with the Digital Crown.</p>
+  <section class="app art" style="--a:#c9a24a">
+    <img class="icon" src="art/mye6b.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>MyE6B <span class="where">Apple Watch</span></h3>
+      <p>A logarithmic E6B flight computer on your wrist, turned with the Digital Crown.</p>
+    </div>
   </section>
 
-  <section class="app">
-    <h3>PenWays <span class="where">iPhone and iPad &middot; in the works</span></h3>
-    <p>Learn to write kana and kanji, stroke by stroke.</p>
+  <section class="app art" style="--a:#3b4a7a">
+    <img class="icon" src="art/penways.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>PenWays <span class="where">iPhone and iPad &middot; in the works</span></h3>
+      <p>Learn to write kana and kanji, stroke by stroke.</p>
+    </div>
   </section>
 
-  <section class="app">
-    <h3>Curso de Desenho <span class="where">iPhone and iPad &middot; in the works</span></h3>
-    <p>A step-by-step drawing course.</p>
+  <section class="app art" style="--a:#c2452d">
+    <img class="icon" src="art/cursodesenho.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>Curso de Desenho <span class="where">iPhone and iPad &middot; in the works</span></h3>
+      <p>A step-by-step drawing course.</p>
+    </div>
   </section>
 
   <h2>Games</h2>
 
-  <section class="app">
-    <h3>DDWC <span class="where">Web &middot; prototype</span></h3>
-    <p>A fan-made, old-school strategy game for the DeFi Dungeons community. Gather, build, train an army and lead it with a hero.</p>
-    <div class="links">
-      <a href="https://ddwc.xnftrek.com/">Play in the browser</a>
+  <section class="app art" style="--a:#d9a441">
+    <img class="icon" src="art/ddwc.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>DDWC <span class="where">Web &middot; prototype</span></h3>
+      <p>A fan-made, old-school strategy game for the DeFi Dungeons community. Gather, build, train an army and lead it with a hero.</p>
+      <div class="links">
+        <a href="https://ddwc.xnftrek.com/">Play in the browser</a>
+      </div>
     </div>
   </section>
 
-  <section class="app">
-    <h3>Snake Watch <span class="where">Apple Watch</span></h3>
-    <p>Snake for the watch, with a campaign, free play, poison and a blaster.</p>
+  <section class="app art" style="--a:#3fae3a">
+    <img class="icon" src="art/snakewatch.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>Snake Watch <span class="where">Apple Watch</span></h3>
+      <p>Snake for the watch, with a campaign, free play, poison and a blaster.</p>
+    </div>
   </section>
 
-  <section class="app">
-    <h3>Bandits <span class="where">Web &middot; in the works</span></h3>
-    <p>Europe, 1944. A flight combat game in the browser.</p>
+  <section class="app art" style="--a:#3f7fb8">
+    <img class="icon" src="art/bandits.png" alt="" width="64" height="64">
+    <div class="body">
+      <h3>Bandits <span class="where">Web &middot; in the works</span></h3>
+      <p>Europe, 1944. A flight combat game in the browser.</p>
+    </div>
   </section>
 
   <h2>Buy me a coffee</h2>
