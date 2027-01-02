@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Watch: Snake for iPhone and Apple Watch</title>
+<meta name="description" content="Snake with a 40-level campaign, poison, walls, a blaster and power-ups on iPhone, and quick Classic games on Apple Watch, steered with the Digital Crown.">
+<link rel="icon" href="../art/snakewatch.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #14181f;
+    --soft: #5b6472;
+    --paper: #f6f4ef;
+    --card: #ffffff;
+    --line: #e2ded4;
+    --accent: #1f8a2a;
+    --a: #3fae3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eceae4;
+      --soft: #9aa3b0;
+      --paper: #101318;
+      --card: #181c23;
+      --line: #2a303a;
+      --accent: #6fd36a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  body::before { content: ""; display: block; height: 6px; background: linear-gradient(90deg, #4f7fc0, #3b4a7a, #c2452d, #d9a441, #3fae3a, #3f7fb8); }
+  main { max-width: 44rem; margin: 0 auto; padding: 2.25rem 1.25rem 4rem; }
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:focus-visible, .shots:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .mark {
+    font: 600 0.95rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    background: linear-gradient(90deg, #4f7fc0, #c2452d, #d9a441, #3fae3a);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    display: inline-block;
+  }
+  header { margin: 2.25rem 0 2rem; }
+  .title { display: flex; align-items: center; gap: 1.1rem; }
+  .icon { flex: none; width: 84px; height: 84px; border-radius: 19px; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 8px 22px color-mix(in srgb, var(--a) 30%, transparent); }
+  h1 { font-size: 2.3rem; line-height: 1.1; margin: 0 0 0.35rem; letter-spacing: -0.02em; }
+  .where { font: 500 0.8rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: color-mix(in srgb, var(--a) 55%, var(--soft)); }
+  .lede { color: var(--soft); font-size: 1.1rem; margin: 1.25rem 0 0; max-width: 36rem; }
+  h2 {
+    font: 600 0.8rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin: 2.75rem 0 1rem;
+  }
+  .shots {
+    display: flex; gap: 0.9rem;
+    overflow-x: auto; scroll-snap-type: x proximity;
+    margin: 0 -1.25rem; padding: 0.25rem 1.25rem 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shots img {
+    flex: none; width: 220px; height: auto; aspect-ratio: 660 / 1434;
+    border-radius: 16px; border: 1px solid var(--line);
+    scroll-snap-align: center; background: #0b0d0b;
+  }
+  .card {
+    background: linear-gradient(120deg, color-mix(in srgb, var(--a) 11%, var(--card)), var(--card) 60%);
+    border: 1px solid color-mix(in srgb, var(--a) 30%, var(--line));
+    border-radius: 14px;
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 0.9rem;
+  }
+  .card h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
+  .card p { margin: 0.55rem 0 0; }
+  .card p:first-of-type { margin-top: 0; }
+  dl { margin: 0.9rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.55rem 1.1rem; }
+  dt { font-weight: 600; white-space: nowrap; }
+  dt small { display: block; font: 500 0.72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--soft); }
+  dd { margin: 0; }
+  ul { margin: 0.6rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.25rem 0; }
+  .q { margin: 1.1rem 0 0; }
+  .q strong { display: block; }
+  footer { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.95rem; }
+  footer p { margin: 0.3rem 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+  @media (max-width: 26rem) { dl { grid-template-columns: 1fr; gap: 0.1rem 0; } dd { margin-bottom: 0.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="mark" href="/">xNFTrek</a>
+
+  <header>
+    <div class="title">
+      <img class="icon" src="../art/snakewatch.png" alt="" width="84" height="84">
+      <div>
+        <h1>Snake Watch</h1>
+        <span class="where">iPhone and Apple Watch</span>
+      </div>
+    </div>
+    <p class="lede">Snake, taken a little further. A 40-level campaign on your iPhone with poison, walls, a blaster and power-ups, and quick Classic games on your wrist, steered with the Digital Crown.</p>
+    <!-- App Store link goes here once the game is live:
+    <p class="links" style="margin-top:1rem"><a href="https://apps.apple.com/app/idXXXXXXXXXX">App Store</a></p>
+    -->
+  </header>
+
+  <div class="shots" tabindex="0" role="region" aria-label="Screenshots">
+    <img src="shots/blaster.webp" width="660" height="1434" alt="Blaster level on iPhone: the snake has just blasted a gap in a wall.">
+    <img src="shots/campaign.webp" width="660" height="1434" loading="lazy" alt="The campaign menu: Classic, Poison, Walls and Blaster.">
+    <img src="shots/poison.webp" width="660" height="1434" loading="lazy" alt="A Walls level with a purple poisoned food on the board.">
+    <img src="shots/power-ups.webp" width="660" height="1434" loading="lazy" alt="A Food Magnet power-up running, with its timer in the corner.">
+    <img src="shots/free-play.webp" width="660" height="1434" loading="lazy" alt="Free Play in Vegan Mode: the food is an apple.">
+    <img src="shots/watch.webp" width="660" height="1434" loading="lazy" alt="Classic Snake on an Apple Watch.">
+  </div>
+
+  <h2>On iPhone</h2>
+
+  <section class="card">
+    <h3>The campaign</h3>
+    <p>Four blocks of ten levels, then endless levels that keep getting harder. Reach a level's target score to clear it, and clear a block to unlock the next.</p>
+    <dl>
+      <dt>🐍 Classic <small>Levels 1&ndash;10</small></dt>
+      <dd>Pure Snake. The board grows and the snake speeds up.</dd>
+      <dt>☠️ Poison <small>Levels 11&ndash;20</small></dt>
+      <dd>A skull countdown warns that the food is about to turn. Some poison looks just like food. Eat it and you lose points and the board goes strange for a few seconds.</dd>
+      <dt>🧱 Walls <small>Levels 21&ndash;30</small></dt>
+      <dd>Walls to steer around, and the poison stays.</dd>
+      <dt>💥 Blaster <small>Levels 31 and up</small></dt>
+      <dd>Shoot walls out of your way. Every shot costs points, and the blast can catch you too.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h3>Power-ups</h3>
+    <dl>
+      <dt>🧲 Food Magnet</dt><dd>Food appears close to you.</dd>
+      <dt>💣 Mega Blast</dt><dd>Your next shot blasts a 5&nbsp;&times;&nbsp;5 area.</dd>
+      <dt>👻 Phantom Body</dt><dd>Pass through yourself for a few seconds.</dd>
+      <dt>✨ Double Food</dt><dd>Food is worth double, and a bonus food appears.</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h3>Free Play</h3>
+    <p>Pick the mode, board size, speed, walls and poison yourself. The longer you last, the more walls appear, with extra ammo and power-ups along the way.</p>
+  </section>
+
+  <h2>On Apple Watch</h2>
+
+  <section class="card">
+    <h3>Classic, on your wrist</h3>
+    <p>Plain Snake for a spare minute. Turn the Digital Crown to steer: clockwise turns right, counter-clockwise turns left.</p>
+    <p>Set the Watch game up from your iPhone: grid size, speed, Crown sensitivity, and Vegan Mode, which swaps the burgers for apples.</p>
+  </section>
+
+  <h2>How to play</h2>
+
+  <section class="card">
+    <ul>
+      <li>On iPhone, steer with the D-pad or swipe on the board.</li>
+      <li>Fire with the lightning button, or double-tap the board.</li>
+      <li>On the Watch, turn the Digital Crown. If the game pauses, tap the screen to carry on.</li>
+      <li>Eat to grow and score. Don't hit the edge, a wall or yourself.</li>
+    </ul>
+    <p class="q"><strong>The game isn't on my Apple Watch</strong>Open the Watch app on your iPhone, find Snake Watch under Available Apps and tap Install.</p>
+    <p class="q"><strong>Are my scores shared between iPhone and Watch?</strong>No. Each keeps its own scores and progress.</p>
+    <p class="q"><strong>Does it need an internet connection?</strong>No.</p>
+  </section>
+
+  <footer>
+    <p>No account, no ads, no tracking: your scores and settings stay on your own iPhone and Apple Watch.</p>
+    <p class="links">
+      <a href="https://xnftrek.github.io/snake-watch/">Support</a>
+      <a href="https://xnftrek.github.io/snake-watch/privacy.html">Privacy policy</a>
+      <a href="mailto:xnftrek@gmail.com">xnftrek@gmail.com</a>
+    </p>
+    <p>This site sets no cookies and loads nothing from other sites.</p>
+  </footer>
+</main>
+</body>
+</html>
