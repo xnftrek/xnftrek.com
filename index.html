@@ -65,6 +65,9 @@
   .art { display: flex; gap: 1.1rem; align-items: flex-start; border-color: color-mix(in srgb, var(--a) 35%, var(--line)); background: linear-gradient(120deg, color-mix(in srgb, var(--a) 13%, var(--card)), var(--card) 60%); }
   .art .body { min-width: 0; flex: 1; }
   .icon { flex: none; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 6px 16px color-mix(in srgb, var(--a) 28%, transparent); }
+  a.ic { flex: none; line-height: 0; border-radius: 15px; }
+  .app h3 a { color: inherit; text-decoration: none; }
+  .app h3 a:hover { text-decoration: underline; }
   .art .where { color: color-mix(in srgb, var(--a) 55%, var(--soft)); }
   .mark { background: linear-gradient(90deg, #4f7fc0, #c2452d, #d9a441, #3fae3a); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
   .team { margin: 1.1rem 0 0; font-size: 0.98rem; max-width: 34rem; }
@@ -89,9 +92,9 @@
   <h2>Apps</h2>
 
   <section class="app art" style="--a:#4f7fc0">
-    <img class="icon" src="art/eflightlog.png" alt="" width="64" height="64">
+    <a class="ic" href="https://eflightlog.xnftrek.com/" aria-label="EFlightLog"><img class="icon" src="art/eflightlog.png" alt="" width="64" height="64"></a>
     <div class="body">
-      <h3>EFlightLog <span class="where">iPhone and iPad</span></h3>
+      <h3><a href="https://eflightlog.xnftrek.com/">EFlightLog</a> <span class="where">iPhone and iPad</span></h3>
       <p>For airline pilots. It puts your roster, your flight log and your payslips together on your own device and shows an estimate of your next paycheck, how close you are to each flight and duty limit, and your flight log as a paged logbook.</p>
       <div class="links">
         <a href="https://apps.apple.com/app/id6853069619">App Store</a>
